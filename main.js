@@ -3,6 +3,40 @@ const path = require('path');
 const fs = require('fs');
 const { spawn } = require('child_process');
 
+// ── 应用标识（必须最先设置）──
+// 任务栏分组、通知、注册表项名都依赖它，且必须在创建窗口前生效
+app.setName('磁盘清理');
+
+const AUMID = 'com.yg.appdatacleaner';
+
+// 任务栏显示名来自 AUMID 在注册表里的 DisplayName，必须注册才有
+function registerAumid() {
+  if (process.platform !== 'win32') return;
+  try {
+    const { execFileSync } = require('child_process');
+    const key = 'HKCU\\SOFTWARE\\Classes\\AppUserModelId\\' + AUMID;
+    const exe = process.execPath;
+
+    // reg.exe 是 Windows 内置命令，比拼 PowerShell 字符串可靠
+    execFileSync('reg', [
+      'add', key,
+      '/v', 'DisplayName', '/t', 'REG_SZ', '/d', '磁盘清理', '/f'
+    ], { stdio: 'ignore', timeout: 4000, windowsHide: true });
+
+    execFileSync('reg', [
+      'add', key,
+      '/v', 'IconUri', '/t', 'REG_SZ', '/d', exe, '/f'
+    ], { stdio: 'ignore', timeout: 4000, windowsHide: true });
+  } catch (e) {
+    // 注册失败不影响主流程
+  }
+}
+
+if (process.platform === 'win32') {
+  try { app.setAppUserModelId(AUMID); } catch (e) {}
+  registerAumid();
+}
+
 const WORKER_SRC = path.join(__dirname, 'workers');
 const WORKER_DIR = path.join(app.getPath('userData'), 'workers');
 
@@ -200,13 +234,6 @@ ipcMain.handle('appInfo', () => ({
 
 // ── 生命周期 ───────────────────────────────────────────
 app.whenReady().then(() => {
-  // 任务栏分组标识
-  // 应用名（影响任务栏、通知、注册表项名）
-app.setName('磁盘清理');
-
-if (process.platform === 'win32') {
-    try { app.setAppUserModelId('com.yg.appdatacleaner'); } catch (e) {}
-  }
 
   nativeTheme.themeSource = 'dark';
   ensureWorkers();

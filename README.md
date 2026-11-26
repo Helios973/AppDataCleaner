@@ -11,11 +11,9 @@
 
 ## 截图
 
-| 主界面 | 清理确认 | 清理进度 |
-|:--:|:--:|:--:|
-| ![main](screenshots/main.png) | ![confirm](screenshots/confirm.png) | ![progress](screenshots/progress.png) |
+![主界面](screenshots/main.png)
 
-> 截图放在 `screenshots/` 目录下，文件名对应上方引用。
+> 三栏布局：左栏分类导航，中栏项目列表，右栏详情面板。标题栏为自定义实现，无系统白框。
 
 ---
 

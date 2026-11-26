@@ -201,7 +201,10 @@ ipcMain.handle('appInfo', () => ({
 // ── 生命周期 ───────────────────────────────────────────
 app.whenReady().then(() => {
   // 任务栏分组标识
-  if (process.platform === 'win32') {
+  // 应用名（影响任务栏、通知、注册表项名）
+app.setName('磁盘清理');
+
+if (process.platform === 'win32') {
     try { app.setAppUserModelId('com.yg.appdatacleaner'); } catch (e) {}
   }
 

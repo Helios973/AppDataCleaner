@@ -74,6 +74,18 @@ function createWindow() {
     }
   });
 
+  // 关键：把 AUMID 挂到窗口上，任务栏右键菜单标题读的是 relaunchDisplayName
+  if (process.platform === 'win32') {
+    try {
+      win.setAppDetails({
+        appId: AUMID,
+        relaunchCommand: process.execPath,
+        relaunchDisplayName: '磁盘清理'
+      });
+    } catch (e) {}
+  }
+
+
   win.loadFile(path.join(__dirname, 'renderer', 'index.html'));
   win.once('ready-to-show', () => win.show());
 

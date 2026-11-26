@@ -18,7 +18,7 @@
                   "productName":  "磁盘清理",
                   "copyright":  "Copyright © 2026 YG",
                   "directories":  {
-                                      "output":  "dist",
+                                      "output":  "build",
                                       "buildResources":  "."
                                   },
                   "files":  [

@@ -6,6 +6,7 @@ pnpm-lock.yaml
 
 # ── 构建产物 ──
 dist/
+build/
 release/
 out/
 build/

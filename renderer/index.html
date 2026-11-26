@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>磁盘清理</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- 顶部 -->
+  <header class="top">
+    <div class="logo">
+      <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/><path d="M10 11v5M14 11v5"/></svg>
+    </div>
+    <div class="brand">
+      磁盘清理<span>DISK CLEANER</span>
+    </div>
+    <div class="top-right">
+      <div class="disk-pill">
+        <span>{{ drive }}：{{ fmt(freeBytes) }} 可用</span>
+        <div class="disk-bar"><i :style="{ width: usedPct + '%' }"></i></div>
+      </div>
+      <select v-model="drive" @change="onDriveChange">
+        <option v-for="d in drives" :key="d">{{ d }}</option>
+      </select>
+      <button class="btn" :disabled="busy" @click="doAnalyze">
+        <svg viewBox="0 0 24 24"><path d="M3 20h18"/><rect x="5" y="11" width="4" height="9" rx="1"/><rect x="11" y="6" width="4" height="14" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/></svg>
+        分析
+      </button>
+      <button class="btn primary" :disabled="busy" @click="doScan">
+        <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+        {{ busy ? '扫描中' : '扫描' }}
+      </button>
+
+      <!-- 窗口控制按钮 -->
+      <div class="win-btns">
+        <button class="win-btn" title="最小化" @click="winMinimize">
+          <svg viewBox="0 0 12 12"><path d="M2 6h8"/></svg>
+        </button>
+        <button class="win-btn" :title="maximized ? '还原' : '最大化'" @click="winMaximize">
+          <svg v-if="!maximized" viewBox="0 0 12 12"><rect x="2.5" y="2.5" width="7" height="7" rx="1"/></svg>
+          <svg v-else viewBox="0 0 12 12"><rect x="2" y="4" width="6" height="6" rx="1"/><path d="M4 4V2.5h5.5V8H8"/></svg>
+        </button>
+        <button class="win-btn close" title="关闭" @click="winClose">
+          <svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 进度线 -->
+  <div class="prog" :class="{ on: busy }"><i :style="{ width: progressPct + '%' }"></i></div>
+
+  <!-- 三栏 -->
+  <div class="body">
+    <!-- 左：分类 -->
+    <aside class="nav">
+      <div class="nav-label">分类</div>
+      <div
+        v-for="c in categories"
+        :key="c.key"
+        class="nav-item"
+        :class="{ on: cur === c.key }"
+        @click="cur = c.key">
+        <div class="nav-icon" v-html="c.icon"></div>
+        <div class="nav-body">
+          <div class="nav-row">
+            <span class="nav-name">{{ c.name }}</span>
+            <span class="nav-size">{{ fmt(c.size) }}</span>
+          </div>
+          <div class="nav-desc">{{ c.desc }}</div>
+          <div class="nav-bar"><i :style="{ width: c.pct + '%' }"></i></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 中：列表 -->
+    <main class="mid">
+      <div class="mid-head">
+        <h2>{{ curTitle }}</h2>
+        <span class="mid-sub">{{ subtitle }}</span>
+        <div class="head-bar" v-if="!busy">
+          <i :style="{ width: pickedPct + '%' }"></i>
+        </div>
+        <span class="mid-pick">已选 <b>{{ fmt(pickedSize) }}</b></span>
+      </div>
+
+      <div class="list" v-if="visibleItems.length">
+        <div v-for="g in groups" :key="g.key" class="group">
+          <div class="group-head">
+            <span class="dot"></span>
+            <h3>{{ g.name }}</h3>
+            <span class="count">{{ g.pickedCount }}/{{ g.items.length }}</span>
+            <div class="spacer"></div>
+            <span class="sel-all" @click="toggleGroup(g)">
+              {{ g.pickedCount === g.items.length ? '取消全选' : '全选' }}
+            </span>
+          </div>
+
+          <div class="card">
+            <div
+              v-for="it in g.items"
+              :key="it.id"
+              class="row"
+              :class="{ on: picked.has(it.id), sel: sel === it.id }"
+              @click="select(it)">
+              <div class="cb" :class="{ on: picked.has(it.id) }" @click.stop="toggle(it)"></div>
+              <div class="row-main">
+                <span class="row-name">{{ it.name }}</span>
+                <span class="tag" :class="riskClass(it)">{{ riskText(it) }}</span>
+                <span class="row-app" v-if="it.app">{{ it.app }}</span>
+              </div>
+              <span class="row-size">
+                {{ picked.has(it.id) ? `共 ${fmt(it.size)}，已选中 ${fmt(it.size)}` : `共 ${fmt(it.size)}` }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="empty" v-else>
+        <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>
+        <h3>{{ busy ? '正在扫描…' : '还没有扫描' }}</h3>
+        <p>{{ busy ? '扫描过程只读，不会删除任何文件' : '点击右上角「扫描」分析当前磁盘' }}</p>
+      </div>
+    </main>
+
+    <!-- 右：详情 -->
+    <aside class="detail">
+      <div class="detail-label">选中项目</div>
+      <template v-if="selItem">
+        <h3 class="detail-name">{{ selItem.name }}</h3>
+        <span class="tag" :class="riskClass(selItem)">{{ riskText(selItem) }}清理</span>
+
+        <div class="field">
+          <div class="k">占用空间</div>
+          <div class="v big">{{ fmt(selItem.size) }}</div>
+        </div>
+        <div class="field">
+          <div class="k">所属应用</div>
+          <div class="v">{{ selItem.app || '—' }}</div>
+        </div>
+        <div class="field">
+          <div class="k">路径（{{ (selItem.allPaths && selItem.allPaths.length) || 1 }} 处）</div>
+          <div class="path-list">
+            <div
+              v-for="(p, i) in (selItem.allPaths && selItem.allPaths.length ? selItem.allPaths : [selItem.path])"
+              :key="i"
+              class="path-item"
+              :title="p"
+              @click="openOne(p)">
+              <span class="path-idx">{{ i + 1 }}</span>
+              <span class="path-txt mono">{{ (selItem.allRel && selItem.allRel[i]) || p }}</span>
+              <span class="path-go">打开</span>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <div class="k">用途</div>
+          <div class="v">{{ selItem.note || '—' }}</div>
+        </div>
+        <div class="field">
+          <div class="k">包含条目</div>
+          <div class="v">{{ selItem.count || 0 }} 处</div>
+        </div>
+
+        <div class="detail-foot">
+          <button class="btn" @click="revealPath">打开所在位置</button>
+        </div>
+      </template>
+      <template v-else>
+        <div class="detail-empty">
+          <p>选中任意项目<br>查看路径、用途与大小</p>
+        </div>
+      </template>
+    </aside>
+  </div>
+
+  <!-- 底栏 -->
+  <footer class="bottom">
+    <span class="foot-txt">已选 <b>{{ fmt(pickedSize) }}</b> · {{ picked.size }} 项</span>
+    <span class="foot-status">{{ status }}</span>
+    <div class="foot-right">
+      <button class="btn" @click="resetPick">恢复默认</button>
+      <button class="btn primary" :disabled="!picked.size || busy" @click="doClean">
+        {{ picked.size ? '清理 ' + fmt(pickedSize) : '开始清理' }}
+      </button>
+    </div>
+  </footer>
+
+  <!-- 弹窗 -->
+  <!-- 清理进度弹窗 -->
+  <div class="clean-mask" :class="{ on: cleaning }">
+    <div class="clean-box">
+      <div class="clean-title">正在清理…</div>
+      <div class="clean-bar"><i :style="{ width: cleanPct + '%' }"></i></div>
+      <div class="clean-name">{{ cleanName || '准备中' }}</div>
+      <div class="clean-sub">{{ cleanDone }} / {{ cleanTotal }} 项 · {{ cleanPct }}%</div>
+      <div class="clean-hint">清理过程中请勿关闭窗口</div>
+    </div>
+  </div>
+
+  <div class="dlg-mask" :class="{ on: dlg.show }" @click.self="dlg.resolve(false)">
+    <div class="dlg">
+      <div class="dlg-h">{{ dlg.title }}</div>
+      <div class="dlg-b">{{ dlg.body }}</div>
+      <div class="dlg-f">
+        <button v-if="dlg.type === 'confirm'" class="btn" @click="dlg.resolve(false)">取消</button>
+        <button class="btn primary" @click="dlg.resolve(true)">{{ dlg.okText }}</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" :class="{ on: toast.show, ok: toast.type === 'ok', err: toast.type === 'err' }">
+    {{ toast.msg }}
+  </div>
+</div>
+
+<script src="vue.global.prod.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

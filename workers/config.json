@@ -1,0 +1,71 @@
+{
+  "_说明": "磁盘清理工具 - 环境与扫描配置。改这里即可，不用动脚本。",
+
+  "env": {
+    "_说明": "环境要求。低于此版本会提示用户升级，不会静默失败。",
+    "minPowerShellMajor": 3,
+    "minPowerShellHint": "Windows 7 SP1 / 8.1 需要先安装 WMF 4.0 或 5.1（https://aka.ms/wmf5download）。Windows 10 / 11 自带 PowerShell 5.1，无需安装。",
+    "minDotNet": "4.0",
+    "supportedOS": [
+      "Windows 7 SP1 (6.1.7601+)",
+      "Windows 8.1 (6.3+)",
+      "Windows 10 (10.0+)",
+      "Windows 11 (10.0.22000+)"
+    ]
+  },
+
+  "scan": {
+    "_说明": "动态缓存发现的参数。改 minSizeMB 可调整报告的灵敏度。",
+    "roots": [
+      { "key": "LOCALAPPDATA",     "env": "LOCALAPPDATA",              "label": "Local" },
+      { "key": "APPDATA",          "env": "APPDATA",                   "label": "Roaming" },
+      { "key": "LOCALAPPDATA_LOW", "env": "USERPROFILE|AppData\\LocalLow", "label": "LocalLow" }
+    ],
+    "cacheNames": [
+      "Cache", "Caches", "cache", "caches",
+      "Code Cache", "GPUCache", "ShaderCache", "DawnCache", "GrShaderCache",
+      "CachedData", "CachedExtensionVSIXs", "CachedProfilesData",
+      "logs", "log", "Logs", "Log",
+      "Crashpad", "crash", "crash-reports", "CrashReports", "CrashDumps",
+      "blob_storage", "CacheStorage", "ScriptCache",
+      "tmp", "temp", "Temp", "Tmp",
+      "startupCache", "cache2", "shader-cache"
+    ],
+    "keepNames": [
+      "User", "Users", "Profiles", "Profile", "User Data",
+      "resources", "node_modules", "Extensions", "extensions",
+      "Local Storage", "IndexedDB", "databases", "Database",
+      "settings", "config", "Config", "conf"
+    ],
+    "minSizeMB": 20,
+    "maxDepth": 3,
+    "timeoutSec": 180,
+    "reportReadOnly": true
+  },
+
+  "clean": {
+    "_说明": "清理行为。skipReasonClassify 把底层异常归一成人类可读的原因。",
+    "skipReasonClassify": [
+      { "match": "拒绝访问|Access.*denied|UnauthorizedAccess|权限", "text": "权限不足（需管理员运行）" },
+      { "match": "占用|in use|正在使用|being used",                 "text": "文件被占用（程序正在运行）" },
+      { "match": "不存在|not exist|NotFound|找不到",                "text": "路径已不存在" },
+      { "match": "只读|readonly|ReadOnly",                          "text": "文件为只读属性" },
+      { "match": "不支持|unsupported",                              "text": "规则类型不支持自动删除" }
+    ],
+    "defaultSkipReason": "未知原因",
+    "needAdminForSystemRules": true
+  },
+
+  "ui": {
+    "_说明": "界面参数。accent 是主色调，会影响按钮/进度条/选中态。",
+    "theme": "dark",
+    "accent": "#f59e0b",
+    "accentAlt": "#fbbf24",
+    "fontFamily": "Noto Sans SC",
+    "fontFallback": ["Microsoft YaHei UI", "Segoe UI", "SimHei"],
+    "windowWidth": 1360,
+    "windowHeight": 860,
+    "minWidth": 1040,
+    "minHeight": 680
+  }
+}

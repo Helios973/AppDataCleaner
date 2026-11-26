@@ -1,0 +1,43 @@
+# ── 依赖 ──
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# ── 构建产物 ──
+dist/
+release/
+out/
+build/
+
+# ── 二进制 ──
+*.exe
+*.dll
+*.pdb
+*.zip
+*.7z
+*.msi
+*.node
+
+# ── 编译中间产物 ──
+*.obj
+*.ilk
+*.exp
+*.lib
+
+# ── 日志与临时 ──
+*.log
+*.tmp
+temp/
+.tmp*
+
+# ── 编辑器 ──
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# ── 系统 ──
+Thumbs.db
+desktop.ini

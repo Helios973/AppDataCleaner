@@ -1,0 +1,1514 @@
+{
+    "schemaVersion":  4,
+    "base":  "%USERPROFILE%",
+    "appHints":  [
+                     {
+                         "match":  "\\Google\\Chrome\\",
+                         "app":  "Google Chrome",
+                         "purpose":  "浏览器页面缓存与 JS 编译缓存，加速网页回访，删后首次加载变慢"
+                     },
+                     {
+                         "match":  "\\Microsoft\\Edge\\",
+                         "app":  "Microsoft Edge",
+                         "purpose":  "浏览器页面缓存与 JS 编译缓存，加速网页回访"
+                     },
+                     {
+                         "match":  "\\BraveSoftware\\",
+                         "app":  "Brave",
+                         "purpose":  "浏览器页面缓存与 JS 编译缓存"
+                     },
+                     {
+                         "match":  "\\Vivaldi\\",
+                         "app":  "Vivaldi",
+                         "purpose":  "浏览器页面缓存与 JS 编译缓存"
+                     },
+                     {
+                         "match":  "\\Opera Software\\",
+                         "app":  "Opera",
+                         "purpose":  "浏览器页面缓存与 JS 编译缓存"
+                     },
+                     {
+                         "match":  "\\Mozilla\\Firefox\\",
+                         "app":  "Firefox",
+                         "purpose":  "浏览器页面缓存，删后首次加载变慢"
+                     },
+                     {
+                         "match":  "\\360Chrome",
+                         "app":  "360 浏览器",
+                         "purpose":  "浏览器页面缓存与 JS 编译缓存"
+                     },
+                     {
+                         "match":  "\\Tencent\\QQBrowser\\",
+                         "app":  "QQ 浏览器",
+                         "purpose":  "浏览器页面缓存与 JS 编译缓存"
+                     },
+                     {
+                         "match":  "\\SogouExplorer\\",
+                         "app":  "搜狗浏览器",
+                         "purpose":  "浏览器页面缓存与 JS 编译缓存"
+                     },
+                     {
+                         "match":  "\\Quark\\",
+                         "app":  "夸克浏览器",
+                         "purpose":  "浏览器页面缓存与 JS 编译缓存"
+                     },
+                     {
+                         "match":  "\\Tencent\\xwechat",
+                         "app":  "微信",
+                         "purpose":  "聊天附件缓存与内置浏览器内核缓存，聊天记录本体不在此"
+                     },
+                     {
+                         "match":  "\\Tencent\\WeChat",
+                         "app":  "微信",
+                         "purpose":  "聊天图片视频缓存与小程序运行时数据"
+                     },
+                     {
+                         "match":  "\\Tencent\\WeMeet",
+                         "app":  "腾讯会议",
+                         "purpose":  "会议客户端界面缓存与更新包"
+                     },
+                     {
+                         "match":  "\\Tencent\\WeGame",
+                         "app":  "WeGame",
+                         "purpose":  "游戏平台内置浏览器缓存与封面图"
+                     },
+                     {
+                         "match":  "\\Tencent\\",
+                         "app":  "腾讯系软件",
+                         "purpose":  "腾讯客户端通用缓存"
+                     },
+                     {
+                         "match":  "\\kingsoft\\office6\\backup",
+                         "app":  "WPS Office",
+                         "purpose":  "文档自动备份，删除后无法找回历史版本"
+                     },
+                     {
+                         "match":  "\\kingsoft\\",
+                         "app":  "WPS Office",
+                         "purpose":  "界面资源、插件与更新缓存"
+                     },
+                     {
+                         "match":  "\\Roaming\\Code\\",
+                         "app":  "VS Code",
+                         "purpose":  "扩展安装包缓存、扩展 webview 状态与工作区索引"
+                     },
+                     {
+                         "match":  "\\Cursor\\",
+                         "app":  "Cursor",
+                         "purpose":  "编辑器扩展缓存与 AI 对话历史"
+                     },
+                     {
+                         "match":  "\\Trae CN\\",
+                         "app":  "Trae",
+                         "purpose":  "编辑器缓存、崩溃报告与日志"
+                     },
+                     {
+                         "match":  "\\DingTalk_",
+                         "app":  "钉钉",
+                         "purpose":  "客户端内嵌 Chromium 内核的缓存与 Service Worker"
+                     },
+                     {
+                         "match":  "\\Roaming\\DingTalk\\",
+                         "app":  "钉钉",
+                         "purpose":  "消息附件缓存、运行日志与升级包"
+                     },
+                     {
+                         "match":  "\\Feishu\\",
+                         "app":  "飞书",
+                         "purpose":  "客户端缓存与日志"
+                     },
+                     {
+                         "match":  "\\LarkShell\\",
+                         "app":  "飞书",
+                         "purpose":  "客户端缓存与日志"
+                     },
+                     {
+                         "match":  "\\QQEX\\",
+                         "app":  "QQ",
+                         "purpose":  "QQ 内置浏览器、小程序容器与缓存"
+                     },
+                     {
+                         "match":  "\\Roaming\\QQ\\",
+                         "app":  "QQ",
+                         "purpose":  "客户端缓存与浏览器组件"
+                     },
+                     {
+                         "match":  "\\baidunetdisk\\",
+                         "app":  "百度网盘",
+                         "purpose":  "下载缓存与内置浏览器内核缓存"
+                     },
+                     {
+                         "match":  "\\xPacks\\",
+                         "app":  "xPack",
+                         "purpose":  "xpm 安装的交叉编译工具链，删除后需重新 install"
+                     },
+                     {
+                         "match":  "\\BurpSuite\\",
+                         "app":  "Burp Suite",
+                         "purpose":  "已应用的更新包与内置浏览器内核"
+                     },
+                     {
+                         "match":  "\\JetBrains\\",
+                         "app":  "JetBrains IDE",
+                         "purpose":  "项目索引、符号缓存与运行日志，删除后首次打开会重建"
+                     },
+                     {
+                         "match":  "\\AndroidStudio",
+                         "app":  "Android Studio",
+                         "purpose":  "项目索引与 Gradle 缓存"
+                     },
+                     {
+                         "match":  "\\GitHubDesktop\\",
+                         "app":  "GitHub Desktop",
+                         "purpose":  "Squirrel 更新器保留的旧版本与安装包"
+                     },
+                     {
+                         "match":  "\\Steam\\",
+                         "app":  "Steam",
+                         "purpose":  "内置浏览器页面缓存与商店资源"
+                     },
+                     {
+                         "match":  "\\EpicGamesLauncher\\",
+                         "app":  "Epic Games",
+                         "purpose":  "启动器内置浏览器缓存"
+                     },
+                     {
+                         "match":  "\\Ubisoft Game Launcher\\",
+                         "app":  "Ubisoft Connect",
+                         "purpose":  "启动器缓存"
+                     },
+                     {
+                         "match":  "\\Battle.net\\",
+                         "app":  "暴雪战网",
+                         "purpose":  "启动器缓存"
+                     },
+                     {
+                         "match":  "\\Origin\\",
+                         "app":  "Origin",
+                         "purpose":  "启动器缓存"
+                     },
+                     {
+                         "match":  "\\Electronic Arts\\",
+                         "app":  "EA App",
+                         "purpose":  "启动器缓存"
+                     },
+                     {
+                         "match":  "\\webcast_mate\\",
+                         "app":  "抖音直播伴侣",
+                         "purpose":  "直播端浏览器内核缓存、媒体 SDK 日志"
+                     },
+                     {
+                         "match":  "\\Yodao\\",
+                         "app":  "有道词典",
+                         "purpose":  "离线词库与界面资源"
+                     },
+                     {
+                         "match":  "\\uTools\\",
+                         "app":  "uTools",
+                         "purpose":  "插件缓存与更新包"
+                     },
+                     {
+                         "match":  "\\yuque-desktop\\",
+                         "app":  "语雀",
+                         "purpose":  "客户端缓存与离线文档"
+                     },
+                     {
+                         "match":  "\\KOOK\\",
+                         "app":  "KOOK",
+                         "purpose":  "语音客户端缓存"
+                     },
+                     {
+                         "match":  "\\ollama",
+                         "app":  "Ollama",
+                         "purpose":  "本地大模型运行时的界面缓存"
+                     },
+                     {
+                         "match":  "\\Xmind\\",
+                         "app":  "XMind",
+                         "purpose":  "主题资源与最近文件缓存"
+                     },
+                     {
+                         "match":  "\\.minecraft\\",
+                         "app":  "Minecraft",
+                         "purpose":  "资源包、模组与日志"
+                     },
+                     {
+                         "match":  "\\Foxit",
+                         "app":  "Foxit PDF",
+                         "purpose":  "文档缩略图与渲染缓存"
+                     },
+                     {
+                         "match":  "\\OpenAI\\",
+                         "app":  "OpenAI 客户端",
+                         "purpose":  "客户端缓存"
+                     },
+                     {
+                         "match":  "\\DSH Desktop\\",
+                         "app":  "DeepSeek Harness",
+                         "purpose":  "桌面端渲染进程缓存"
+                     },
+                     {
+                         "match":  "\\ms-playwright",
+                         "app":  "Playwright",
+                         "purpose":  "自动化测试用的浏览器内核"
+                     },
+                     {
+                         "match":  "\\Docker",
+                         "app":  "Docker Desktop",
+                         "purpose":  "容器引擎配置与镜像元数据（镜像本体在别处）"
+                     },
+                     {
+                         "match":  "\\pnpm",
+                         "app":  "pnpm",
+                         "purpose":  "内容寻址存储，多个项目共享包文件，只做 prune 不动本体"
+                     },
+                     {
+                         "match":  "\\npm-cache\\",
+                         "app":  "npm",
+                         "purpose":  "包下载缓存，重装依赖时自动重新拉取"
+                     },
+                     {
+                         "match":  "\\pip\\Cache",
+                         "app":  "pip",
+                         "purpose":  "Python 包下载缓存"
+                     },
+                     {
+                         "match":  "\\Yarn\\",
+                         "app":  "Yarn",
+                         "purpose":  "包下载缓存"
+                     },
+                     {
+                         "match":  "\\node-gyp\\",
+                         "app":  "node-gyp",
+                         "purpose":  "Node 原生模块编译用的头文件缓存"
+                     },
+                     {
+                         "match":  "\\go-build",
+                         "app":  "Go",
+                         "purpose":  "Go 构建缓存，重编译时自动重建"
+                     },
+                     {
+                         "match":  "\\Roaming\\Python\\",
+                         "app":  "Python",
+                         "purpose":  "pip --user 安装的包本体，删除会导致依赖脚本失效"
+                     },
+                     {
+                         "match":  "\\Local\\Programs\\",
+                         "app":  "已安装程序",
+                         "purpose":  "程序安装目录，只能用卸载释放"
+                     },
+                     {
+                         "match":  "\\LocalLow\\NVIDIA\\",
+                         "app":  "NVIDIA 驱动",
+                         "purpose":  "显卡着色器编译缓存，按驱动版本分目录，重建无副作用"
+                     },
+                     {
+                         "match":  "\\Local\\NVIDIA\\",
+                         "app":  "NVIDIA 驱动",
+                         "purpose":  "DirectX / OpenGL 着色器缓存"
+                     },
+                     {
+                         "match":  "\\Local\\AMD\\",
+                         "app":  "AMD 驱动",
+                         "purpose":  "DirectX / Vulkan 着色器缓存"
+                     },
+                     {
+                         "match":  "\\Local\\Intel\\",
+                         "app":  "Intel 驱动",
+                         "purpose":  "核显着色器缓存"
+                     },
+                     {
+                         "match":  "\\CrashDumps",
+                         "app":  "Windows",
+                         "purpose":  "程序崩溃时的内存转储，用于事后调试"
+                     },
+                     {
+                         "match":  "\\Windows\\WER",
+                         "app":  "Windows",
+                         "purpose":  "错误报告队列，程序崩溃后上传前暂存"
+                     },
+                     {
+                         "match":  "\\Local\\Packages\\",
+                         "app":  "UWP 应用",
+                         "purpose":  "商店应用的状态缓存与临时数据"
+                     },
+                     {
+                         "match":  "\\Local\\Temp",
+                         "app":  "Windows",
+                         "purpose":  "当前账户的临时文件目录，程序运行时写入"
+                     },
+                     {
+                         "match":  "C:\\Windows\\Temp",
+                         "app":  "Windows 系统",
+                         "purpose":  "系统级临时文件，安装程序与系统服务使用"
+                     },
+                     {
+                         "match":  "C:\\Windows\\SoftwareDistribution",
+                         "app":  "Windows Update",
+                         "purpose":  "已下载的更新包与传递优化缓存，删后不影响已装更新"
+                     },
+                     {
+                         "match":  "C:\\Windows\\Logs\\CBS",
+                         "app":  "Windows 组件安装服务",
+                         "purpose":  "组件安装与更新排错日志，只有排查问题时才需要"
+                     },
+                     {
+                         "match":  "C:\\Windows\\Logs\\DISM",
+                         "app":  "DISM",
+                         "purpose":  "映像维护日志"
+                     },
+                     {
+                         "match":  "C:\\Windows\\Logs\\WindowsUpdate",
+                         "app":  "Windows Update",
+                         "purpose":  "更新历史与错误日志"
+                     },
+                     {
+                         "match":  "C:\\Windows\\Prefetch",
+                         "app":  "Windows",
+                         "purpose":  "程序启动预读取数据，删后前几次启动变慢"
+                     },
+                     {
+                         "match":  "hiberfil.sys",
+                         "app":  "Windows",
+                         "purpose":  "休眠时的内存镜像，关闭休眠即可释放，体积约等于物理内存"
+                     },
+                     {
+                         "match":  "StartComponentCleanup",
+                         "app":  "Windows 组件存储",
+                         "purpose":  "WinSxS 中被取代的旧组件，清理后无法卸载已安装的更新"
+                     },
+                     {
+                         "match":  "C:\\Windows.old",
+                         "app":  "Windows 升级",
+                         "purpose":  "旧系统完整备份，用于升级后回滚，删后无法降级"
+                     },
+                     {
+                         "match":  "C:\\$WINDOWS.",
+                         "app":  "Windows 升级",
+                         "purpose":  "升级过程中间文件"
+                     },
+                     {
+                         "match":  "C:\\ProgramData\\Package Cache",
+                         "app":  "Windows / VS 安装器",
+                         "purpose":  "安装器缓存的安装包，修复安装时复用，删后需重新下载"
+                     },
+                     {
+                         "match":  "NVIDIA Corporation\\Downloader",
+                         "app":  "NVIDIA",
+                         "purpose":  "已下载的驱动更新包"
+                     },
+                     {
+                         "match":  "\\Adobe\\ARM",
+                         "app":  "Adobe",
+                         "purpose":  "Creative Cloud 已下载的更新包"
+                     },
+                     {
+                         "match":  "\\$Recycle.Bin",
+                         "app":  "Windows",
+                         "purpose":  "回收站，删除的文件在此暂存，清空后不可恢复"
+                     },
+                     {
+                         "match":  "C:\\Windows\\Minidump",
+                         "app":  "Windows",
+                         "purpose":  "蓝屏时的小型内存转储"
+                     },
+                     {
+                         "match":  "C:\\Windows\\MEMORY.DMP",
+                         "app":  "Windows",
+                         "purpose":  "蓝屏完整内存转储，体积通常等于物理内存"
+                     },
+                     {
+                         "match":  "\\System Volume Information",
+                         "app":  "Windows",
+                         "purpose":  "系统还原点与卷影副本"
+                     },
+                     {
+                         "match":  "pagefile.sys",
+                         "app":  "Windows",
+                         "purpose":  "虚拟内存页面文件，可迁移但不宜直接删除"
+                     },
+                     {
+                         "match":  "C:\\Program Files",
+                         "app":  "已安装程序",
+                         "purpose":  "64 位程序安装目录"
+                     },
+                     {
+                         "match":  "\\Documents",
+                         "app":  "用户文档",
+                         "purpose":  "你自己的文件，工具只统计不动手"
+                     },
+                     {
+                         "match":  "\\Downloads",
+                         "app":  "下载目录",
+                         "purpose":  "浏览器与下载工具的默认保存位置"
+                     },
+                     {
+                         "match":  "\\Desktop",
+                         "app":  "桌面",
+                         "purpose":  "桌面文件"
+                     },
+                     {
+                         "match":  "\\Videos",
+                         "app":  "视频",
+                         "purpose":  "视频文件"
+                     },
+                     {
+                         "match":  "\\Pictures",
+                         "app":  "图片",
+                         "purpose":  "图片文件"
+                     },
+                     {
+                         "match":  "\\Tencent\\QQMusic\\",
+                         "app":  "QQ音乐",
+                         "purpose":  "试听缓存与封面资源"
+                     },
+                     {
+                         "match":  "\\Tencent\\QQ\\",
+                         "app":  "QQ",
+                         "purpose":  "聊天图片与临时文件缓存"
+                     },
+                     {
+                         "match":  "\\Tencent\\WeChat\\",
+                         "app":  "微信",
+                         "purpose":  "聊天图片视频缓存"
+                     },
+                     {
+                         "match":  "\\xwechat\\",
+                         "app":  "微信 4.x",
+                         "purpose":  "新版缓存目录"
+                     },
+                     {
+                         "match":  "\\DingTalk\\",
+                         "app":  "钉钉",
+                         "purpose":  "图片与文件预览缓存"
+                     },
+                     {
+                         "match":  "\\CloudMusic\\",
+                         "app":  "网易云音乐",
+                         "purpose":  "试听缓存"
+                     },
+                     {
+                         "match":  "\\KuGou",
+                         "app":  "酷狗音乐",
+                         "purpose":  "试听缓存"
+                     },
+                     {
+                         "match":  "\\Kuwo\\",
+                         "app":  "酷我音乐",
+                         "purpose":  "试听缓存"
+                     }
+                 ],
+    "protectedFragments":  [
+                               "\\AppData\\Local\\Programs\\",
+                               "\\site-packages\\",
+                               "\\node_modules\\",
+                               "\\Login Data",
+                               "\\Cookies",
+                               "\\Web Data",
+                               "\\IndexedDB\\",
+                               "\\Local Storage\\",
+                               "\\Session Storage\\",
+                               "\\ForzaHorizon4\\",
+                               "\\DeskDict\\",
+                               "\\ms-playwright-mcp\\",
+                               "\\AppData\\Local\\Docker\\",
+                               "\\AppData\\Roaming\\Docker\\",
+                               "\\AppData\\Roaming\\Python\\",
+                               "\\AppData\\Local\\Packages\\Microsoft.WindowsStore",
+                               "\\AppData\\Local\\Microsoft\\Windows\\UsrClass.dat",
+                               "\\Windows\\System32\\",
+                               "\\Windows\\SysWOW64\\",
+                               "\\Windows\\WinSxS\\",
+                               "\\Windows\\assembly\\",
+                               "\\Windows\\Fonts\\",
+                               "\\Windows\\Installer\\MSI",
+                               "\\System Volume Information\\"
+                           ],
+    "rules":  [
+                  {
+                      "id":  "gpu-shader-cache",
+                      "category":  "system",
+                      "name":  "显卡 Shader 缓存",
+                      "risk":  "safe",
+                      "type":  "path",
+                      "paths":  [
+                                    "AppData/LocalLow/NVIDIA/PerDriverVersion",
+                                    "AppData/Local/NVIDIA/DXCache",
+                                    "AppData/Local/NVIDIA/GLCache",
+                                    "AppData/Local/NVIDIA/OptixCache",
+                                    "AppData/LocalLow/NVIDIA/DXCache",
+                                    "AppData/Local/AMD/DxCache",
+                                    "AppData/Local/AMD/GLCache",
+                                    "AppData/Local/AMD/VkCache",
+                                    "AppData/LocalLow/AMD/DxCache",
+                                    "AppData/LocalLow/Intel/ShaderCache"
+                                ],
+                      "note":  "NVIDIA / AMD / Intel 驱动与游戏运行时自动重建，删除无副作用"
+                  },
+                  {
+                      "id":  "temp",
+                      "category":  "system",
+                      "name":  "用户临时文件",
+                      "risk":  "safe",
+                      "type":  "contents",
+                      "paths":  [
+                                    "AppData/Local/Temp"
+                                ],
+                      "note":  "清空目录内容，保留目录本身"
+                  },
+                  {
+                      "id":  "win-temp",
+                      "category":  "system",
+                      "name":  "Windows 临时文件",
+                      "risk":  "safe",
+                      "type":  "contents",
+                      "adminOnly":  true,
+                      "paths":  [
+                                    "C:/Windows/Temp"
+                                ],
+                      "note":  "系统级临时目录，需管理员"
+                  },
+                  {
+                      "id":  "recyclebin",
+                      "category":  "system",
+                      "name":  "回收站",
+                      "risk":  "safe",
+                      "type":  "special",
+                      "action":  "recyclebin",
+                      "driveScope":  "all",
+                      "note":  "清空当前盘的回收站，不可恢复。普通权限只能看到并清理自己的部分"
+                  },
+                  {
+                      "id":  "drive-temp-dirs",
+                      "category":  "system",
+                      "name":  "盘内临时目录",
+                      "risk":  "confirm",
+                      "type":  "dir-leaf",
+                      "root":  "\u003cDRIVE\u003e/",
+                      "leafNames":  [
+                                        "Temp",
+                                        "temp",
+                                        "TempFiles",
+                                        "tmp"
+                                    ],
+                      "maxDepth":  3,
+                      "driveScope":  "all",
+                      "note":  "该盘前三层内名为 Temp / tmp 的目录。软件装在其他盘时常见，删前建议用明细窗口确认内容"
+                  },
+                  {
+                      "id":  "github-desktop-old",
+                      "category":  "software",
+                      "name":  "GitHubDesktop 旧版本残留",
+                      "risk":  "safe",
+                      "type":  "squirrel",
+                      "path":  "AppData/Local/GitHubDesktop",
+                      "keepNewest":  1,
+                      "also":  [
+                                   "AppData/Local/GitHubDesktop/packages"
+                               ],
+                      "note":  "保留最新版本目录，删除旧 app-* 与更新包缓存"
+                  },
+                  {
+                      "id":  "game-launcher-cache",
+                      "category":  "software",
+                      "name":  "游戏平台缓存",
+                      "risk":  "safe",
+                      "type":  "path",
+                      "paths":  [
+                                    "AppData/Local/Steam/htmlcache",
+                                    "AppData/Local/Ubisoft Game Launcher/cache",
+                                    "AppData/Roaming/Battle.net/Cache",
+                                    "AppData/Local/EpicGamesLauncher/Saved/webcache_4430",
+                                    "AppData/Local/EpicGamesLauncher/Saved/webcache",
+                                    "AppData/Local/Origin/Cache",
+                                    "AppData/Local/Electronic Arts/EA Desktop/Cache"
+                                ],
+                      "note":  "Steam / Epic / 暴雪 / EA / 育碧内置浏览器缓存"
+                  },
+                  {
+                      "id":  "burp-updates",
+                      "category":  "software",
+                      "name":  "Burp 更新包缓存",
+                      "risk":  "safe",
+                      "type":  "path",
+                      "paths":  [
+                                    "AppData/Roaming/BurpSuite/updates"
+                                ],
+                      "note":  "已应用的更新包，删除后不影响已安装版本"
+                  },
+                  {
+                      "id":  "pnpm-prune",
+                      "category":  "software",
+                      "name":  "pnpm store 无用包",
+                      "risk":  "safe",
+                      "type":  "command",
+                      "app":  "pnpm",
+                      "cmd":  "pnpm",
+                      "args":  [
+                                   "store",
+                                   "prune"
+                               ],
+                      "targets":  [
+                                      "AppData/Local/pnpm/store",
+                                      "AppData/Local/pnpm-store"
+                                  ],
+                      "note":  "只做 prune，不删 store 本体；不会破坏现有 node_modules"
+                  },
+                  {
+                      "id":  "npm-cache",
+                      "category":  "software",
+                      "name":  "npm 缓存",
+                      "risk":  "safe",
+                      "type":  "path",
+                      "paths":  [
+                                    "AppData/Local/npm-cache/_cacache",
+                                    "AppData/Roaming/npm-cache/_cacache"
+                                ],
+                      "note":  "重装依赖时自动重新下载"
+                  },
+                  {
+                      "id":  "pip-cache",
+                      "category":  "software",
+                      "name":  "pip 缓存",
+                      "risk":  "safe",
+                      "type":  "path",
+                      "paths":  [
+                                    "AppData/Local/pip/Cache"
+                                ],
+                      "note":  ""
+                  },
+                  {
+                      "id":  "yarn-cache",
+                      "category":  "software",
+                      "name":  "yarn 缓存",
+                      "risk":  "safe",
+                      "type":  "path",
+                      "paths":  [
+                                    "AppData/Local/Yarn/Cache",
+                                    "AppData/Local/Yarn/Berry/cache"
+                                ],
+                      "note":  ""
+                  },
+                  {
+                      "id":  "electron-cache",
+                      "category":  "software",
+                      "name":  "Electron/Chromium 应用缓存",
+                      "risk":  "safe",
+                      "type":  "dir-leaf",
+                      "root":  "AppData",
+                      "leafNames":  [
+                                        "Cache",
+                                        "Code Cache",
+                                        "GPUCache",
+                                        "GrShaderCache",
+                                        "ShaderCache",
+                                        "DawnCache",
+                                        "DawnGraphiteCache",
+                                        "DawnWebGPUCache",
+                                        "CachedData",
+                                        "CachedExtensionVSIXs",
+                                        "Crashpad",
+                                        "Service Worker"
+                                    ],
+                      "maxDepth":  5,
+                      "note":  "通用规则：覆盖 VS Code / Discord / Slack / Teams / Notion / Obsidian / Figma / Postman / Trae / Cursor / 钉钉 / 企业微信 / 飞书 / 夸克 / 百度网盘 / QQ / WeGame / Steam / 语雀 / uTools 等所有 Chromium 系应用"
+                  },
+                  {
+                      "id":  "uwp-temp",
+                      "category":  "system",
+                      "name":  "UWP 应用临时状态",
+                      "risk":  "safe",
+                      "type":  "dir-leaf",
+                      "root":  "AppData/Local/Packages",
+                      "leafNames":  [
+                                        "TempState",
+                                        "LocalCache"
+                                    ],
+                      "maxDepth":  3,
+                      "note":  ""
+                  },
+                  {
+                      "id":  "python-pycache",
+                      "category":  "software",
+                      "name":  "Python 字节码缓存",
+                      "risk":  "safe",
+                      "type":  "dir-leaf",
+                      "root":  "AppData/Roaming/Python",
+                      "leafNames":  [
+                                        "__pycache__"
+                                    ],
+                      "maxDepth":  8,
+                      "note":  "只删 __pycache__，site-packages 本体不动"
+                  },
+                  {
+                      "id":  "crash-reports",
+                      "category":  "system",
+                      "name":  "崩溃转储与错误报告",
+                      "risk":  "safe",
+                      "type":  "path",
+                      "paths":  [
+                                    "AppData/Local/CrashDumps",
+                                    "AppData/Local/Microsoft/Windows/WER",
+                                    "AppData/LocalLow/Microsoft/CrashDumps"
+                                ],
+                      "note":  ""
+                  },
+                  {
+                      "id":  "jetbrains-caches",
+                      "category":  "software",
+                      "name":  "JetBrains IDE 缓存与索引",
+                      "risk":  "confirm",
+                      "type":  "path",
+                      "paths":  [
+                                    "AppData/Local/JetBrains/*/caches",
+                                    "AppData/Local/JetBrains/*/log",
+                                    "AppData/Local/JetBrains/*/tmp"
+                                ],
+                      "note":  "删除后首次打开项目会重建索引，耗时数分钟"
+                  },
+                  {
+                      "id":  "android-studio-cache",
+                      "category":  "software",
+                      "name":  "Android Studio 缓存",
+                      "risk":  "confirm",
+                      "type":  "path",
+                      "paths":  [
+                                    "AppData/Local/Google/AndroidStudio*/caches",
+                                    "AppData/Local/Google/AndroidStudio*/log"
+                                ],
+                      "note":  "重建索引与缓存会拖慢下次启动"
+                  },
+                  {
+                      "id":  "xpack-toolchain",
+                      "category":  "software",
+                      "name":  "xPack 工具链",
+                      "risk":  "confirm",
+                      "type":  "path",
+                      "paths":  [
+                                    "AppData/Roaming/xPacks/@xpack-dev-tools"
+                                ],
+                      "note":  "用 xpm 安装的交叉编译工具链，删除后需 xpm install 重装"
+                  },
+                  {
+                      "id":  "log-files",
+                      "category":  "system",
+                      "name":  "AppData 日志与转储",
+                      "risk":  "confirm",
+                      "type":  "file-leaf",
+                      "root":  "AppData",
+                      "extensions":  [
+                                         ".log",
+                                         ".dmp",
+                                         ".mdmp"
+                                     ],
+                      "minAgeDays":  7,
+                      "note":  "仅删除 7 天前的日志与转储"
+                  },
+                  {
+                      "id":  "wps-cache",
+                      "category":  "software",
+                      "name":  "WPS 自动备份与缓存",
+                      "risk":  "confirm",
+                      "type":  "path",
+                      "paths":  [
+                                    "AppData/Roaming/kingsoft/office6/backup",
+                                    "AppData/Roaming/kingsoft/office6/cache",
+                                    "AppData/Roaming/kingsoft/office6/log"
+                                ],
+                      "note":  "backup 为文档自动备份，删除后无法找回历史版本；cache/log 可放心清"
+                  },
+                  {
+                      "id":  "office-filecache",
+                      "category":  "software",
+                      "name":  "Microsoft Office 文档缓存",
+                      "risk":  "confirm",
+                      "type":  "path",
+                      "paths":  [
+                                    "AppData/Local/Microsoft/Office/*/OfficeFileCache",
+                                    "AppData/Local/Microsoft/Office/OTele"
+                                ],
+                      "note":  "Office 打开的文档副本缓存，重新打开会重建"
+                  },
+                  {
+                      "id":  "browser-cache",
+                      "category":  "software",
+                      "name":  "浏览器缓存",
+                      "risk":  "confirm",
+                      "type":  "path",
+                      "paths":  [
+                                    "AppData/Local/Google/Chrome/User Data/*/Cache",
+                                    "AppData/Local/Google/Chrome/User Data/*/Code Cache",
+                                    "AppData/Local/Google/Chrome/User Data/*/GPUCache",
+                                    "AppData/Local/Microsoft/Edge/User Data/*/Cache",
+                                    "AppData/Local/Microsoft/Edge/User Data/*/Code Cache",
+                                    "AppData/Local/BraveSoftware/Brave-Browser/User Data/*/Cache",
+                                    "AppData/Local/Vivaldi/User Data/*/Cache",
+                                    "AppData/Local/Opera Software/Opera*/Cache",
+                                    "AppData/Local/Mozilla/Firefox/Profiles/*/cache2",
+                                    "AppData/Local/360Chrome/Chrome/User Data/*/Cache",
+                                    "AppData/Local/360ChromeX/Chrome/User Data/*/Cache",
+                                    "AppData/Local/Tencent/QQBrowser/User Data/*/Cache",
+                                    "AppData/Local/SogouExplorer/User Data/*/Cache",
+                                    "AppData/Local/Quark/User Data/*/Cache",
+                                    "AppData/Local/Quark/User Data/*/Code Cache"
+                                ],
+                      "note":  "不影响书签、密码与登录态；建议先关闭浏览器"
+                  },
+                  {
+                      "id":  "electron-cache-allusers",
+                      "category":  "software",
+                      "name":  "其他账户的 Electron 缓存",
+                      "risk":  "confirm",
+                      "type":  "dir-leaf",
+                      "root":  "C:/Users/*/AppData",
+                      "adminOnly":  true,
+                      "leafNames":  [
+                                        "Cache",
+                                        "Code Cache",
+                                        "GPUCache",
+                                        "CachedData",
+                                        "Crashpad",
+                                        "Service Worker"
+                                    ],
+                      "maxDepth":  5,
+                      "note":  "需管理员权限；清除本机其他用户账户下的浏览器/Electron 缓存"
+                  },
+                  {
+                      "id":  "temp-allusers",
+                      "category":  "system",
+                      "name":  "其他账户的临时文件",
+                      "risk":  "confirm",
+                      "type":  "contents",
+                      "paths":  [
+                                    "C:/Users/*/AppData/Local/Temp"
+                                ],
+                      "adminOnly":  true,
+                      "note":  "需管理员权限；含其他账户正在运行的程序临时文件，占用时会自动跳过"
+                  },
+                  {
+                      "id":  "winupd-cache",
+                      "category":  "system",
+                      "name":  "Windows 更新缓存",
+                      "risk":  "confirm",
+                      "type":  "path",
+                      "adminOnly":  true,
+                      "paths":  [
+                                    "C:/Windows/SoftwareDistribution/Download",
+                                    "C:/Windows/SoftwareDistribution/DeliveryOptimization"
+                                ],
+                      "note":  "需管理员权限；已安装的更新包，删除不影响系统"
+                  },
+                  {
+                      "id":  "prefetch",
+                      "category":  "system",
+                      "name":  "预读取文件",
+                      "risk":  "confirm",
+                      "type":  "path",
+                      "adminOnly":  true,
+                      "paths":  [
+                                    "C:/Windows/Prefetch"
+                                ],
+                      "note":  "删除后前几次开机与程序启动会变慢"
+                  },
+                  {
+                      "id":  "win-logs",
+                      "category":  "system",
+                      "name":  "Windows 安装与组件日志",
+                      "risk":  "confirm",
+                      "type":  "path",
+                      "adminOnly":  true,
+                      "paths":  [
+                                    "C:/Windows/Logs/CBS",
+                                    "C:/Windows/Logs/DISM",
+                                    "C:/Windows/Logs/WindowsUpdate",
+                                    "C:/Windows/Logs/waasmedic"
+                                ],
+                      "note":  "排查系统更新问题时才会用到"
+                  },
+                  {
+                      "id":  "memory-dump",
+                      "category":  "system",
+                      "name":  "系统内存转储",
+                      "risk":  "confirm",
+                      "type":  "path",
+                      "adminOnly":  true,
+                      "paths":  [
+                                    "C:/Windows/Minidump",
+                                    "C:/Windows/MEMORY.DMP"
+                                ],
+                      "note":  "蓝屏分析用，普通使用可删"
+                  },
+                  {
+                      "id":  "windows-old",
+                      "category":  "system",
+                      "name":  "旧系统备份 Windows.old",
+                      "risk":  "confirm",
+                      "type":  "path",
+                      "adminOnly":  true,
+                      "paths":  [
+                                    "C:/Windows.old",
+                                    "C:/$WINDOWS.~BT",
+                                    "C:/$WINDOWS.~WS"
+                                ],
+                      "note":  "系统升级残留，删除后无法回滚到旧版本"
+                  },
+                  {
+                      "id":  "package-cache",
+                      "category":  "software",
+                      "name":  "安装包缓存 Package Cache",
+                      "risk":  "confirm",
+                      "type":  "path",
+                      "adminOnly":  true,
+                      "paths":  [
+                                    "C:/ProgramData/Package Cache"
+                                ],
+                      "note":  "VS / .NET / 各类安装器的安装包缓存，删除后修复安装需重新下载"
+                  },
+                  {
+                      "id":  "vendor-downloaders",
+                      "category":  "software",
+                      "name":  "驱动与软件更新包",
+                      "risk":  "confirm",
+                      "type":  "path",
+                      "adminOnly":  true,
+                      "paths":  [
+                                    "C:/ProgramData/NVIDIA Corporation/Downloader",
+                                    "C:/ProgramData/NVIDIA Corporation/NvTelemetry",
+                                    "C:/ProgramData/Adobe/ARM",
+                                    "C:/ProgramData/Adobe/ARMNext"
+                                ],
+                      "note":  "NVIDIA / Adobe 已下载的更新包"
+                  },
+                  {
+                      "id":  "winsxs-trim",
+                      "category":  "system",
+                      "name":  "WinSxS 组件清理",
+                      "risk":  "confirm",
+                      "type":  "special",
+                      "action":  "dism-cleanup",
+                      "adminOnly":  true,
+                      "note":  "DISM 清理被取代的旧组件，耗时 5-15 分钟；清理后无法卸载已安装的更新"
+                  },
+                  {
+                      "id":  "hibernation",
+                      "category":  "system",
+                      "name":  "休眠文件 hiberfil.sys",
+                      "risk":  "confirm",
+                      "type":  "special",
+                      "action":  "hibernate",
+                      "adminOnly":  true,
+                      "note":  "关闭休眠可释放约等于内存大小的空间，同时失去休眠与快速启动功能"
+                  },
+                  {
+                      "id":  "broken-shortcuts",
+                      "name":  "失效快捷方式",
+                      "risk":  "safe",
+                      "type":  "shortcut",
+                      "category":  "shortcut",
+                      "note":  "桌面与开始菜单里指向已卸载程序的快捷方式，删除后不影响系统"
+                  },
+                  {
+                      "id":  "usage-traces",
+                      "name":  "使用痕迹",
+                      "risk":  "confirm",
+                      "type":  "path",
+                      "category":  "trace",
+                      "paths":  [
+                                    "AppData/Roaming/Microsoft/Windows/Recent",
+                                    "AppData/Roaming/Microsoft/Windows/Jump Lists",
+                                    "AppData/Local/Microsoft/Windows/Explorer/thumbcache_*.db",
+                                    "AppData/Local/Microsoft/Windows/Explorer/iconcache_*.db"
+                                ],
+                      "note":  "最近打开的文件记录、任务栏跳转列表、缩略图缓存；删除后这些列表会清空"
+                  },
+                  {
+                      "id":  "registry-leftovers",
+                      "name":  "无效卸载项",
+                      "risk":  "confirm",
+                      "type":  "registry",
+                      "category":  "registry",
+                      "note":  "程序已卸载但注册表里残留的卸载项，清理后控制面板不再显示这些幽灵软件"
+                  },
+                  {
+                      "id":  "qqmusic-cache",
+                      "name":  "QQ 音乐缓存",
+                      "risk":  "safe",
+                      "paths":  [
+                                    "AppData/Roaming/Tencent/QQMusic/Cache",
+                                    "AppData/Roaming/Tencent/QQMusic/QQMusicCache",
+                                    "AppData/Local/Tencent/QQMusic/Cache"
+                                ],
+                      "note":  "试听缓存与封面资源，删除后重新播放会重新下载",
+                      "type":  "path",
+                      "category":  "software"
+                  },
+                  {
+                      "id":  "qq-cache",
+                      "name":  "QQ 缓存",
+                      "risk":  "safe",
+                      "paths":  [
+                                    "AppData/Roaming/QQ/Partitions",
+                                    "AppData/Roaming/QQ/dynamic_package",
+                                    "AppData/Roaming/QQ/dynamic_shiply_res",
+                                    "AppData/Roaming/QQ/arks",
+                                    "AppData/Roaming/QQ/miniapp",
+                                    "AppData/Roaming/QQEX/v8-compile-cache",
+                                    "AppData/Roaming/QQEX/miniapp",
+                                    "AppData/Roaming/QQEX/ex-resource"
+                                ],
+                      "note":  "QQ NT 的小程序与动态资源缓存，聊天记录不在此目录",
+                      "type":  "path",
+                      "category":  "software"
+                  },
+                  {
+                      "id":  "qq-mega-converter",
+                      "name":  "QQ 转码器缓存",
+                      "risk":  "safe",
+                      "paths":  [
+                                    "AppData/Roaming/QQEX/mega-converter",
+                                    "AppData/Roaming/QQEX/Features"
+                                ],
+                      "note":  "视频转码临时文件与功能模块缓存",
+                      "type":  "path",
+                      "category":  "software"
+                  },
+                  {
+                      "id":  "dingtalk-cache",
+                      "name":  "钉钉缓存",
+                      "risk":  "safe",
+                      "paths":  [
+                                    "AppData/Roaming/DingTalk/log",
+                                    "AppData/Roaming/DingTalk/Temp",
+                                    "AppData/Roaming/DingTalk/flash_audio",
+                                    "AppData/Roaming/DingTalk/dutter",
+                                    "AppData/Roaming/DingTalk/holmeslogs"
+                                ],
+                      "note":  "日志与临时音频文件，删除无副作用",
+                      "type":  "path",
+                      "category":  "software"
+                  },
+                  {
+                      "id":  "dingtalk-upgrade",
+                      "name":  "钉钉升级包",
+                      "risk":  "safe",
+                      "paths":  [
+                                    "AppData/Roaming/DingTalk/DingpanSyncUpgrade",
+                                    "AppData/Local/DingTalk_133/component_crx_cache",
+                                    "AppData/Local/DingTalk_133/extensions_crx_cache"
+                                ],
+                      "note":  "升级安装包与扩展缓存，已安装完成后可删",
+                      "type":  "path",
+                      "category":  "software"
+                  },
+                  {
+                      "id":  "baidunetdisk-pwa",
+                      "name":  "百度网盘缓存",
+                      "risk":  "safe",
+                      "paths":  [
+                                    "AppData/Roaming/baidunetdisk/pwa",
+                                    "AppData/Roaming/baidunetdisk/IndexedDB"
+                                ],
+                      "note":  "网页版资源缓存，删除后重新加载",
+                      "type":  "path",
+                      "category":  "software"
+                  },
+                  {
+                      "id":  "tencent-meeting-cache",
+                      "name":  "腾讯会议缓存",
+                      "risk":  "safe",
+                      "paths":  [
+                                    "AppData/Roaming/Tencent/WeMeet/Cache",
+                                    "AppData/Roaming/Tencent/WeMeet/log"
+                                ],
+                      "note":  "会议录制缓存与日志",
+                      "type":  "path",
+                      "category":  "software"
+                  },
+                  {
+                      "id":  "wemeet-cache",
+                      "name":  "腾讯会议数据",
+                      "risk":  "confirm",
+                      "paths":  [
+                                    "AppData/Roaming/Tencent/WeMeet"
+                                ],
+                      "note":  "会议客户端数据目录，含本地配置，删除后需重新登录",
+                      "type":  "path",
+                      "category":  "software"
+                  },
+                  {
+                      "id":  "xwechat-web",
+                      "name":  "微信 4.x 网页缓存",
+                      "risk":  "safe",
+                      "paths":  [
+                                    "AppData/Roaming/Tencent/xwechat/radium/web",
+                                    "AppData/Roaming/Tencent/xwechat/log",
+                                    "AppData/Roaming/Tencent/xwechat/net",
+                                    "AppData/Roaming/Tencent/xwechat/net_1"
+                                ],
+                      "note":  "小程序与内嵌网页缓存、日志，删除无副作用",
+                      "type":  "path",
+                      "category":  "software"
+                  },
+                  {
+                      "id":  "xwechat-users",
+                      "name":  "微信 4.x 媒体数据",
+                      "risk":  "confirm",
+                      "paths":  [
+                                    "AppData/Roaming/Tencent/xwechat/radium/users"
+                                ],
+                      "note":  "聊天图片、视频、语音的本地副本；删后历史媒体需从服务器重新拉取，文字记录不受影响",
+                      "type":  "path",
+                      "category":  "software"
+                  },
+                  {
+                      "id":  "xwechat-plugins",
+                      "name":  "微信 4.x 插件",
+                      "risk":  "confirm",
+                      "paths":  [
+                                    "AppData/Roaming/Tencent/xwechat/xplugin/Plugins"
+                                ],
+                      "note":  "表情包与小程序的本地插件包，删除后首次使用会重新下载",
+                      "type":  "path",
+                      "category":  "software"
+                  },
+                  {
+                      "id":  "wechat-plugins-old",
+                      "name":  "微信旧版插件",
+                      "risk":  "confirm",
+                      "paths":  [
+                                    "AppData/Roaming/Tencent/WeChat/XPlugin/Plugins"
+                                ],
+                      "note":  "旧版微信的表情包与插件包",
+                      "type":  "path",
+                      "category":  "software"
+                  },
+                  {
+                      "id":  "wechat-old-cache",
+                      "name":  "微信旧版缓存",
+                      "risk":  "safe",
+                      "paths":  [
+                                    "AppData/Roaming/Tencent/WeChat/cdncomm",
+                                    "AppData/Roaming/Tencent/WeChat/crash",
+                                    "AppData/Roaming/Tencent/WeChat/log",
+                                    "AppData/Roaming/Tencent/WeChat/radium"
+                                ],
+                      "note":  "旧版微信的通信缓存与崩溃日志",
+                      "type":  "path",
+                      "category":  "software"
+                  },
+                  {
+                      "id":  "douyin-live",
+                      "name":  "抖音直播伴侣缓存",
+                      "risk":  "safe",
+                      "paths":  [
+                                    "AppData/Roaming/webcast_mate/gecko_cache",
+                                    "AppData/Roaming/webcast_mate/logs",
+                                    "AppData/Roaming/webcast_mate/loki"
+                                ],
+                      "note":  "直播画面与礼物特效的本地缓存，删除后重新加载",
+                      "type":  "path",
+                      "category":  "software"
+                  },
+                  {
+                      "id":  "yodao-dict",
+                      "name":  "有道翻译缓存",
+                      "risk":  "confirm",
+                      "paths":  [
+                                    "AppData/Local/Yodao/DeskDict/cache",
+                                    "AppData/Local/Yodao/DeskDict/log",
+                                    "AppData/Local/Yodao/Cache"
+                                ],
+                      "note":  "词典离线数据与查询缓存；删后首次查词需联网",
+                      "type":  "path",
+                      "category":  "software"
+                  },
+                  {
+                      "id":  "quark-cache",
+                      "name":  "夸克网盘缓存",
+                      "risk":  "safe",
+                      "paths":  [
+                                    "AppData/Local/Quark/User Data/Default/Cache",
+                                    "AppData/Local/Quark/User Data/Default/Code Cache",
+                                    "AppData/Local/Quark/User Data/Default/GPUCache"
+                                ],
+                      "note":  "Chromium 内核的页面与脚本缓存",
+                      "type":  "path",
+                      "category":  "software"
+                  },
+                  {
+                      "id":  "utools-cache",
+                      "name":  "uTools 缓存",
+                      "risk":  "safe",
+                      "paths":  [
+                                    "AppData/Roaming/uTools/clipboard-data",
+                                    "AppData/Roaming/uTools/Cache",
+                                    "AppData/Roaming/uTools/logs"
+                                ],
+                      "note":  "剪贴板历史与插件缓存",
+                      "type":  "path",
+                      "category":  "software"
+                  },
+                  {
+                      "id":  "cursor-cache",
+                      "name":  "Cursor 缓存",
+                      "risk":  "confirm",
+                      "paths":  [
+                                    "AppData/Roaming/Cursor/snapshots",
+                                    "AppData/Roaming/Cursor/Cache",
+                                    "AppData/Roaming/Cursor/CachedData",
+                                    "AppData/Roaming/Cursor/logs"
+                                ],
+                      "note":  "AI 代码快照与编译器缓存；删后首次打开项目变慢",
+                      "type":  "path",
+                      "category":  "software"
+                  },
+                  {
+                      "id":  "vscode-cache",
+                      "name":  "VS Code 缓存",
+                      "risk":  "confirm",
+                      "paths":  [
+                                    "AppData/Roaming/Code/Cache",
+                                    "AppData/Roaming/Code/CachedData",
+                                    "AppData/Roaming/Code/CachedExtensionVSIXs",
+                                    "AppData/Roaming/Code/logs",
+                                    "AppData/Roaming/Code/WebStorage"
+                                ],
+                      "note":  "扩展缓存与网页存储；不含 User 设置目录",
+                      "type":  "path",
+                      "category":  "software"
+                  },
+                  {
+                      "id":  "burp-cache",
+                      "name":  "Burp Suite 缓存",
+                      "risk":  "confirm",
+                      "paths":  [
+                                    "AppData/Roaming/BurpSuite/burpbrowser",
+                                    "AppData/Roaming/BurpSuite/bapps",
+                                    "AppData/Roaming/BurpSuite/logs"
+                                ],
+                      "note":  "内置 Chromium 浏览器与 BApp 商店缓存",
+                      "type":  "path",
+                      "category":  "software"
+                  },
+                  {
+                      "id":  "trae-cache",
+                      "name":  "Trae CN 缓存",
+                      "risk":  "confirm",
+                      "paths":  [
+                                    "AppData/Roaming/Trae CN/Cache",
+                                    "AppData/Roaming/Trae CN/CachedData",
+                                    "AppData/Roaming/Trae CN/logs"
+                                ],
+                      "note":  "VS Code 内核的缓存与日志",
+                      "type":  "path",
+                      "category":  "software"
+                  },
+                  {
+                      "id":  "xmind-electron",
+                      "name":  "XMind Electron 缓存",
+                      "risk":  "safe",
+                      "paths":  [
+                                    "AppData/Roaming/Xmind/Electron v3/Cache",
+                                    "AppData/Roaming/Xmind/Electron v3/GPUCache",
+                                    "AppData/Roaming/Xmind/Electron v3/Code Cache"
+                                ],
+                      "note":  "思维导图渲染缓存",
+                      "type":  "path",
+                      "category":  "software"
+                  },
+                  {
+                      "id":  "firefox-cache",
+                      "name":  "Firefox 缓存",
+                      "risk":  "safe",
+                      "paths":  [
+                                    "AppData/Local/Mozilla/Firefox/Profiles/*/cache2",
+                                    "AppData/Local/Mozilla/Firefox/Profiles/*/startupCache"
+                                ],
+                      "note":  "页面与启动缓存，删后首次加载变慢",
+                      "type":  "path",
+                      "category":  "software"
+                  },
+                  {
+                      "id":  "officeplus-webview",
+                      "name":  "OfficePLUS 缓存",
+                      "risk":  "safe",
+                      "paths":  [
+                                    "AppData/Local/OfficePLUS/webview2/Cache",
+                                    "AppData/Local/OfficePLUS/webview2/Code Cache"
+                                ],
+                      "note":  "Office 模板库的网页缓存",
+                      "type":  "path",
+                      "category":  "software"
+                  },
+                  {
+                      "id":  "misc-updaters",
+                      "name":  "各类升级包缓存",
+                      "risk":  "safe",
+                      "paths":  [
+                                    "AppData/Local/perfectworldarena-updater",
+                                    "AppData/Local/lm-studio-updater",
+                                    "AppData/Local/dsh-desktop-updater",
+                                    "AppData/Local/@genieworkbuddy-desktop-updater",
+                                    "AppData/Local/dsh-plugin-desktop-updater"
+                                ],
+                      "note":  "应用自动更新下载的安装包，安装完成后可删",
+                      "type":  "path",
+                      "category":  "software"
+                  },
+                  {
+                      "id":  "go-build-cache",
+                      "name":  "Go 构建缓存",
+                      "risk":  "safe",
+                      "paths":  [
+                                    "AppData/Local/go-build"
+                                ],
+                      "note":  "Go 编译产物缓存，删后下次编译变慢",
+                      "type":  "path",
+                      "category":  "software"
+                  },
+                  {
+                      "id":  "playwright-browsers",
+                      "name":  "Playwright 浏览器",
+                      "risk":  "confirm",
+                      "paths":  [
+                                    "AppData/Local/ms-playwright",
+                                    "AppData/Local/ms-playwright-mcp"
+                                ],
+                      "note":  "自动化测试下载的 Chromium/Firefox 内核，需要时重新安装",
+                      "type":  "path",
+                      "category":  "software"
+                  },
+                  {
+                      "id":  "vs-package-cache",
+                      "name":  "VS 安装包缓存",
+                      "risk":  "safe",
+                      "paths":  [
+                                    "AppData/Local/Package Cache"
+                                ],
+                      "note":  "Visual Studio 安装器缓存的组件包",
+                      "type":  "path",
+                      "category":  "software"
+                  },
+                  {
+                      "id":  "minecraft-logs",
+                      "name":  "Minecraft 日志",
+                      "risk":  "safe",
+                      "paths":  [
+                                    "AppData/Roaming/.minecraft/logs",
+                                    "AppData/Roaming/.minecraft/crash-reports"
+                                ],
+                      "note":  "游戏日志与崩溃报告",
+                      "type":  "path",
+                      "category":  "software"
+                  },
+                  {
+                      "id":  "wx-devtool-cache",
+                      "name":  "微信开发者工具缓存",
+                      "risk":  "safe",
+                      "paths":  [
+                                    "AppData/Local/微信开发者工具/Cache",
+                                    "AppData/Local/微信开发者工具/Code Cache",
+                                    "AppData/Local/微信开发者工具/GPUCache"
+                                ],
+                      "note":  "小程序调试的页面缓存",
+                      "type":  "path",
+                      "category":  "software"
+                  }
+              ],
+    "reportOnly":  [
+                       {
+                           "id":  "python-packages",
+                           "name":  "Python 用户包",
+                           "paths":  [
+                                         "AppData/Roaming/Python"
+                                     ],
+                           "note":  "pip --user 安装的包本体，删除会导致依赖它的脚本失效"
+                       },
+                       {
+                           "id":  "installed-programs",
+                           "name":  "已安装程序本体",
+                           "paths":  [
+                                         "AppData/Local/Programs"
+                                     ],
+                           "note":  "VS Code / Docker Desktop / 各类应用安装目录，只能用卸载"
+                       },
+                       {
+                           "id":  "dingtalk-versions",
+                           "name":  "钉钉多版本目录",
+                           "paths":  [
+                                         "AppData/Local/DingTalk_91",
+                                         "AppData/Local/DingTalk_133"
+                                     ],
+                           "note":  "两个版本并存，需先确认哪个在用再手动删"
+                       },
+                       {
+                           "id":  "tencent-data",
+                           "name":  "腾讯系数据",
+                           "paths":  [
+                                         "AppData/Roaming/Tencent"
+                                     ],
+                           "note":  "含聊天记录本体，缓存部分建议用明细窗口钻取"
+                       },
+                       {
+                           "id":  "im-data",
+                           "name":  "即时通讯数据目录",
+                           "paths":  [
+                                         "AppData/Roaming/QQ",
+                                         "AppData/Roaming/QQEX",
+                                         "AppData/Roaming/DingTalk",
+                                         "AppData/Roaming/Feishu",
+                                         "AppData/Roaming/LarkShell",
+                                         "AppData/Local/WeChat",
+                                         "AppData/Local/xwechat_files"
+                                     ],
+                           "note":  "聊天记录与文件缓存混放，需逐项钻取确认"
+                       },
+                       {
+                           "id":  "code-webstorage",
+                           "name":  "VS Code WebStorage",
+                           "paths":  [
+                                         "AppData/Roaming/Code/WebStorage"
+                                     ],
+                           "note":  "扩展的 webview 状态，删除后部分扩展历史会丢"
+                       },
+                       {
+                           "id":  "program-files",
+                           "name":  "已安装程序（系统盘）",
+                           "paths":  [
+                                         "C:/Program Files",
+                                         "C:/Program Files (x86)"
+                                     ],
+                           "note":  "程序本体，只能通过卸载释放"
+                       },
+                       {
+                           "id":  "pagefile",
+                           "name":  "页面文件 pagefile.sys",
+                           "paths":  [
+                                         "\u003cDRIVE\u003e/pagefile.sys"
+                                     ],
+                           "driveScope":  "all",
+                           "note":  "虚拟内存文件，可迁移到其他盘但不宜直接删除"
+                       },
+                       {
+                           "id":  "user-docs",
+                           "name":  "用户文档与下载",
+                           "paths":  [
+                                         "%USERPROFILE%/Downloads",
+                                         "%USERPROFILE%/Documents",
+                                         "%USERPROFILE%/Desktop",
+                                         "%USERPROFILE%/Videos",
+                                         "%USERPROFILE%/Pictures"
+                                     ],
+                           "note":  "你自己的文件，工具不动手，只统计"
+                       },
+                       {
+                           "id":  "system-volume",
+                           "name":  "系统还原点",
+                           "paths":  [
+                                         "\u003cDRIVE\u003e/System Volume Information"
+                                     ],
+                           "driveScope":  "all",
+                           "note":  "还原点占用，用 vssadmin list shadowstorage 查看明细"
+                       }
+                   ]
+}

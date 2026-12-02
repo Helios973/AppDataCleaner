@@ -9,7 +9,8 @@ dist/
 build/
 release/
 out/
-build/
+build-geek/
+ui-validation/
 
 # ── 二进制 ──
 *.exe

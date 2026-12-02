@@ -117,14 +117,39 @@ function runWorker(script, args, withProgress) {
     ps.stdout.on('data', d => { out += d.toString('utf8'); });
 
     ps.stderr.on('data', d => {
-      if (!withProgress) return;
       buf += d.toString('utf8');
       const lines = buf.split('\n');
       buf = lines.pop();
       for (const line of lines) {
+        // 进度事件
         const m = line.match(/PROGRESS\|([^|]+)\|(\d+)/);
-        if (m && win && !win.isDestroyed()) {
-          win.webContents.send('progress', { name: m[1], pct: parseInt(m[2], 10) });
+        if (m && withProgress) {
+          const wins = BrowserWindow.getAllWindows();
+          for (const w of wins) {
+            if (!w.isDestroyed()) w.webContents.send('progress', { name: m[1], pct: parseInt(m[2], 10) });
+          }
+        }
+
+        // 流式节点（空间分析）
+        if (line.startsWith('NODE|')) {
+          try {
+            const node = JSON.parse(line.slice(5));
+            const wins = BrowserWindow.getAllWindows();
+            for (const w of wins) {
+              if (!w.isDestroyed()) w.webContents.send('treeNode', node);
+            }
+          } catch (e) {}
+        }
+
+        // 完成事件
+        if (line.startsWith('DONE|')) {
+          try {
+            const result = JSON.parse(line.slice(5));
+            const wins = BrowserWindow.getAllWindows();
+            for (const w of wins) {
+              if (!w.isDestroyed()) w.webContents.send('treeDone', result);
+            }
+          } catch (e) {}
         }
       }
     });
@@ -235,6 +260,48 @@ const notifyState = (win) => {
 app.on('browser-window-created', (_, win) => {
   win.on('maximize', () => notifyState(win));
   win.on('unmaximize', () => notifyState(win));
+});
+
+// ── 大文件扫描 ──
+ipcMain.handle('bigFiles', async (e, opts = {}) => {
+  const minMB = String(opts.minMB || 300);
+  const drives = opts.drives || 'C:';
+  const timeout = String(opts.timeout || 300);
+  const maxDepth = String(opts.maxDepth || 0);
+  return runWorker('BigFileWorker.ps1', [
+    '-MinSizeMB', minMB,
+    '-Drives', drives,
+    '-TimeoutSec', timeout,
+    '-MaxDepth', maxDepth
+  ], true);
+});
+
+// ── 重复文件检测 ──
+ipcMain.handle('duplicates', async (e, opts = {}) => {
+  const minMB = String(opts.minMB || 10);
+  const drives = opts.drives || 'C:';
+  const timeout = String(opts.timeout || 300);
+  const maxDepth = String(opts.maxDepth || 0);
+  return runWorker('DuplicateWorker.ps1', [
+    '-Drives', drives,
+    '-MinSizeMB', minMB,
+    '-TimeoutSec', timeout,
+    '-MaxDepth', maxDepth
+  ], true);
+});
+
+// ── 目录树用量（Treemap 数据源）──
+ipcMain.handle('treeSize', async (e, opts = {}) => {
+  const targetPath = opts.path || '';
+  const depth = String(opts.depth || 3);
+  const minMB = String(opts.minMB || 1);
+  const timeout = String(opts.timeout || 120);
+  return runWorker('TreeSizeWorker.ps1', [
+    '-Path', targetPath,
+    '-Depth', depth,
+    '-MinSizeMB', minMB,
+    '-TimeoutSec', timeout
+  ], true);
 });
 
 ipcMain.handle('appInfo', () => ({

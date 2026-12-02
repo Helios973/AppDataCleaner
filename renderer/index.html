@@ -10,12 +10,11 @@
 <div id="app">
   <!-- 顶部 -->
   <header class="top">
-    <div class="logo">
-      <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/><path d="M10 11v5M14 11v5"/></svg>
-    </div>
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/><path d="M10 11v5M14 11v5"/></svg></div>
     <div class="brand">
-      磁盘清理<span>DISK CLEANER</span>
+      磁盘清理<span>DISK / WORKSPACE</span>
     </div>
+
     <div class="top-right">
       <div class="disk-pill">
         <span>{{ drive }}：{{ fmt(freeBytes) }} 可用</span>
@@ -48,15 +47,43 @@
       </div>
     </div>
   </header>
+  <nav class="module-bar" aria-label="功能模块">    <!-- 视图切换 -->
+    <div class="view-tabs">
+      <button class="view-tab" :class="{ on: view === 'clean' }" @click="view = 'clean'"><span class="tab-index">01</span>
+        <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"/><path d="M10 10v7M14 10v7"/></svg>
+        清理
+      </button>
+      <button class="view-tab" :class="{ on: view === 'bigfile' }" @click="switchToBigFile"><span class="tab-index">02</span>
+        <svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M9 14h6M9 17h4"/></svg>
+        大文件
+      </button>
+      <button class="view-tab" :class="{ on: view === 'dup' }" @click="switchToDuplicates"><span class="tab-index">03</span>
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/><path d="M14 17.5h-4a3 3 0 0 1-3-3V10"/></svg>
+        重复文件
+      </button>
+      <button class="view-tab" :class="{ on: view === 'tree' }" @click="switchToTreemap"><span class="tab-index">04</span>
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg>
+        空间分析
+      </button>
+    </div>
+<span class="module-meta">WORKSPACE / LOCAL</span></nav>
 
   <!-- 进度线 -->
-  <div class="prog" :class="{ on: busy }"><i :style="{ width: progressPct + '%' }"></i></div>
+  <div class="prog" :class="{ on: anyBusy }"><i :style="{ width: progressPct + '%' }"></i></div>
 
+  <section class="workspace-heading">
+    <div><div class="eyebrow">{{ uiMeta.code }} / STORAGE WORKSPACE</div><h1>{{ uiMeta.title }}</h1><p>{{ uiMeta.description }}</p></div>
+    <span class="heading-tag">{{ anyBusy ? 'RUNNING' : 'READY' }} / {{ drive }}</span>
+  </section>
+  <section class="workspace-summary" aria-label="当前模块概览">
+    <article class="metric" v-for="metric in uiMetrics" :key="metric.label"><label>{{ metric.label }}</label><strong>{{ metric.value }}</strong><small>{{ metric.note }}</small></article>
+  </section>
   <!-- 三栏 -->
   <div class="body">
+    <template v-if="view === 'clean'">
     <!-- 左：分类 -->
     <aside class="nav">
-      <div class="nav-label">分类</div>
+      <div class="nav-label">EXPLORER / 分类</div>
       <div
         v-for="c in categories"
         :key="c.key"
@@ -105,14 +132,14 @@
               class="row"
               :class="{ on: picked.has(it.id), sel: sel === it.id }"
               @click="select(it)">
-              <div class="cb" :class="{ on: picked.has(it.id) }" @click.stop="toggle(it)"></div>
+              <button class="cb" :class="{ on: picked.has(it.id) }" :aria-label="'选择 ' + it.name" :aria-pressed="picked.has(it.id)" @click.stop="toggle(it)"></button>
               <div class="row-main">
                 <span class="row-name">{{ it.name }}</span>
                 <span class="tag" :class="riskClass(it)">{{ riskText(it) }}</span>
                 <span class="row-app" v-if="it.app">{{ it.app }}</span>
               </div>
               <span class="row-size">
-                {{ picked.has(it.id) ? `共 ${fmt(it.size)}，已选中 ${fmt(it.size)}` : `共 ${fmt(it.size)}` }}
+                {{ fmt(it.size) }}
               </span>
             </div>
           </div>
@@ -121,14 +148,14 @@
 
       <div class="empty" v-else>
         <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>
-        <h3>{{ busy ? '正在扫描…' : '还没有扫描' }}</h3>
-        <p>{{ busy ? '扫描过程只读，不会删除任何文件' : '点击右上角「扫描」分析当前磁盘' }}</p>
+        <h3>{{ busy ? '正在扫描…' : '等待扫描任务' }}</h3>
+        <p>{{ busy ? '扫描过程只读，不会删除任何文件' : '选择目标磁盘，启动只读扫描。确认清理前不会删除文件。' }}</p>
       </div>
     </main>
 
     <!-- 右：详情 -->
     <aside class="detail">
-      <div class="detail-label">选中项目</div>
+      <div class="detail-label">INSPECT / 选中项目</div>
       <template v-if="selItem">
         <h3 class="detail-name">{{ selItem.name }}</h3>
         <span class="tag" :class="riskClass(selItem)">{{ riskText(selItem) }}清理</span>
@@ -175,10 +202,272 @@
         </div>
       </template>
     </aside>
+    </template>
+
+    <!-- ══════════ 大文件视图 ══════════ -->
+    <template v-if="view === 'bigfile'">
+      <main class="mid bigfile-mid">
+        <div class="mid-head">
+          <h2>大文件</h2>
+          <span class="mid-sub" v-if="bigFileStats.count">共 {{ bigFileStats.count }} 个 · 合计 {{ fmt(bigFileStats.total) }}</span>
+          <span class="mid-sub" v-else>找出占用空间的大文件</span>
+          <div class="spacer"></div>
+          <select v-model.number="bigFileMinMB" class="bf-sel">
+            <option :value="100">&gt;100 MB</option>
+            <option :value="300">&gt;300 MB</option>
+            <option :value="500">&gt;500 MB</option>
+            <option :value="1024">&gt;1 GB</option>
+          </select>
+          <select v-model="bigFileDrives" class="bf-sel">
+            <option v-for="d in drives" :key="d" :value="d">{{ d.slice(0, -1) }} 盘</option>
+            <option :value="allDrives">全部磁盘（{{ drives.length }} 个）</option>
+          </select>
+          <select v-model.number="bigFileDepth" class="bf-sel" title="扫描深度：层数越少越快">
+            <option :value="0">深度不限</option>
+            <option :value="3">3 层</option>
+            <option :value="6">6 层</option>
+            <option :value="10">10 层</option>
+          </select>
+          <button class="btn primary" :disabled="bigFileBusy" @click="doBigFileScan">{{ bigFileBusy ? '扫描中' : '扫描' }}</button>
+        </div>
+
+        <!-- 扩展名统计 -->
+        <div class="ext-strip" v-if="bigFileStats.byExt && bigFileStats.byExt.length">
+          <div class="ext-title">体积大户（按扩展名）</div>
+          <div class="ext-list">
+            <button v-for="e in bigFileStats.byExt.slice(0, 12)" :key="e.ext"
+                    class="ext-chip" :class="{ on: bigFileExt === e.ext }"
+                    @click="bigFileExt = bigFileExt === e.ext ? '' : e.ext">
+              <span class="ext-name">{{ e.ext }}</span>
+              <span class="ext-size">{{ fmt(e.size) }}</span>
+              <span class="ext-count">{{ e.count }}</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="type-filter" v-if="bigFileStats.byType && bigFileStats.byType.length">
+          <button class="type-chip" :class="{ on: bigFileType === 'all' }" @click="bigFileType = 'all'">全部 <b>{{ fmt(bigFileStats.total) }}</b></button>
+          <button v-for="t in bigFileStats.byType" :key="t.type" class="type-chip" :class="{ on: bigFileType === t.type }" @click="bigFileType = t.type">{{ typeName(t.type) }} <b>{{ fmt(t.size) }}</b></button>
+        </div>
+
+        <div class="list bf-list" v-if="filteredBigFiles.length">
+          <div v-for="f in filteredBigFiles" :key="f.path" class="bigfile-row" :class="{sel: selBigFile && selBigFile.path === f.path}" @click="selBigFile = f" tabindex="0" @keydown.enter="selBigFile = f">
+            <span class="bf-size">{{ fmt(f.size) }}</span>
+            <span class="bf-type" :class="'t-' + f.type">{{ typeName(f.type) }}</span>
+            <span class="bf-path" :title="f.path">{{ f.path }}</span>
+            <span class="bf-date">{{ f.mtime }}</span>
+            <button class="bf-btn" @click.stop="openBigFile(f)">打开</button>
+          </div>
+        </div>
+
+        <div class="empty" v-else>
+          <svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M9 14h6M9 17h4"/></svg>
+          <h3>{{ bigFileBusy ? '正在扫描…' : '还没有扫描' }}</h3>
+          <p>{{ bigFileBusy ? '扫描过程只读，不会删除任何文件' : '选择磁盘和阈值，点击「扫描」' }}</p>
+        </div>
+      </main>
+
+      <aside class="detail">
+        <div class="detail-label">INSPECT / 选中文件</div>
+        <template v-if="selBigFile">
+          <h3 class="detail-name bf-name">{{ selBigFile.path.split('\\').pop() }}</h3>
+          <span class="bf-type" :class="'t-' + selBigFile.type">{{ typeName(selBigFile.type) }}</span>
+          <div class="field"><div class="k">文件大小</div><div class="v big">{{ fmt(selBigFile.size) }}</div></div>
+          <div class="field"><div class="k">类型</div><div class="v">{{ typeName(selBigFile.type) }}</div></div>
+          <div class="field"><div class="k">修改时间</div><div class="v">{{ selBigFile.mtime }}</div></div>
+          <div class="field"><div class="k">所在磁盘</div><div class="v">{{ selBigFile.drive }}</div></div>
+          <div class="field"><div class="k">完整路径</div><div class="v mono">{{ selBigFile.path }}</div></div>
+          <div class="detail-foot"><button class="btn" @click="openBigFile(selBigFile)">打开所在位置</button></div>
+        </template>
+        <template v-else>
+          <div class="detail-empty"><p>点击任意文件<br>查看大小、类型与路径</p></div>
+        </template>
+      </aside>
+    </template>
+    <!-- ══════════ 重复文件视图 ══════════ -->
+    <template v-if="view === 'dup'">
+      <main class="mid dup-mid">
+        <div class="mid-head">
+          <h2>重复文件</h2>
+          <span class="mid-sub" v-if="dupStats.groupCount">共 {{ dupStats.groupCount }} 组 · 重复大小 {{ fmt(dupStats.totalWasted) }}</span>
+          <span class="mid-sub" v-else>找出内容完全相同的文件</span>
+          <div class="spacer"></div>
+          <select v-model.number="dupMinMB" class="bf-sel">
+            <option :value="1">&gt;1 MB</option>
+            <option :value="10">&gt;10 MB</option>
+            <option :value="50">&gt;50 MB</option>
+            <option :value="100">&gt;100 MB</option>
+          </select>
+          <select v-model="dupDrives" class="bf-sel">
+            <option v-for="d in drives" :key="d" :value="d">{{ d.slice(0, -1) }} 盘</option>
+            <option :value="allDrives">全部磁盘（{{ drives.length }} 个）</option>
+          </select>
+          <select v-model.number="dupDepth" class="bf-sel" title="扫描深度">
+            <option :value="0">深度不限</option>
+            <option :value="3">3 层</option>
+            <option :value="6">6 层</option>
+            <option :value="10">10 层</option>
+          </select>
+          <button class="btn primary" :disabled="dupBusy" @click="doDupScan">{{ dupBusy ? '比对中' : '开始检测' }}</button>
+        </div>
+
+        <div class="dup-filter">
+          <label class="dup-switch">
+            <input type="checkbox" v-model="dupHideSystem">
+            <span>隐藏系统组件（推荐）</span>
+          </label>
+          <span class="dup-stat" v-if="dupStats.sysCount">
+            系统组件 {{ dupStats.sysCount }} 组 · {{ fmt(dupStats.sysWasted || 0) }} 不可删
+          </span>
+          <span class="dup-stat ok" v-if="dupStats.usrCount">
+            待确认 {{ dupStats.usrCount }} 组 · {{ fmt(dupStats.usrWasted || 0) }}
+          </span>
+        </div>
+
+        <div class="list dup-list" v-if="filteredDupGroups.length">
+          <div v-for="g in filteredDupGroups" :key="g.hash" class="dup-group">
+            <div class="dup-head" @click="toggleDup(g.hash)">
+              <span class="dup-size">{{ fmt(g.size) }}</span>
+              <span class="dup-count">× {{ g.count }} 份</span>
+              <span class="dup-badge" v-if="g.isSystem">⚠ 系统组件</span>
+              <span class="dup-waste">重复大小 {{ fmt(g.wasted) }}</span>
+              <div class="spacer"></div>
+              <span class="dup-toggle">{{ expandedDup.includes(g.hash) ? '收起' : '展开' }}</span>
+            </div>
+            <div class="dup-files" v-if="expandedDup.includes(g.hash)">
+              <div v-for="(f, i) in g.files" :key="f.path" class="dup-file">
+                <span class="dup-idx">{{ i + 1 }}</span>
+                <span class="dup-path" :title="f.path">{{ f.path }}</span>
+                <span class="dup-date">{{ f.mtime }}</span>
+                <button class="bf-btn" @click.stop="openBigFile(f)">打开</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="empty" v-if="!filteredDupGroups.length">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/><path d="M14 17.5h-4a3 3 0 0 1-3-3V10"/></svg>
+          <h3>{{ dupBusy ? '正在比对…' : (dupGroups.length ? '已隐藏全部系统组件' : '还没有检测') }}</h3>
+          <p>{{ dupBusy ? '按大小分组 → 首尾 4KB → SHA-256 全文件比对' : '选择磁盘和最小文件大小，点击「开始检测」' }}</p>
+        </div>
+      </main>
+
+      <aside class="detail">
+        <div class="detail-label">INSPECT / 检测说明</div>
+        <div class="field">
+          <div class="k">比对方式</div>
+          <div class="v">三阶段：① 按大小分组 ② 首尾 4KB 比对 ③ 全文件 SHA-256</div>
+        </div>
+        <div class="field">
+          <div class="k">检测结果</div>
+          <div class="v" v-if="dupStats.groupCount">
+            {{ dupStats.groupCount }} 组重复<br>
+            {{ dupStats.fileCount }} 个文件<br>
+            重复大小 {{ fmt(dupStats.totalWasted) }}
+          </div>
+          <div class="v" v-else>尚未检测</div>
+        </div>
+        <div class="field">
+          <div class="k">说明</div>
+          <div class="v">内容相同不代表可以删除。系统组件和应用依赖可能需要各自保留；此处仅展示重复结果。</div>
+        </div>
+      </aside>
+    </template>
+    <!-- ══════════ 空间分析视图（Treemap）══════════ -->
+    <template v-if="view === 'tree'">
+      <main class="mid tree-mid">
+        <div class="mid-head">
+          <h2>空间分析</h2>
+          <span class="mid-sub" v-if="treeRoot">{{ fmt(treeRoot.size) }}</span>
+          <span class="mid-sub" v-else>矩形面积越大，占用越多</span>
+          <div class="spacer"></div>
+          <select v-model="treeDrive" class="bf-sel">
+            <option v-for="d in drives" :key="d" :value="d">{{ d.slice(0, -1) }} 盘</option>
+          </select>
+
+          <button class="btn primary" :disabled="treeBusy" @click="doTreeScan">
+            {{ treeBusy ? '分析中' : '开始分析' }}
+          </button>
+        </div>
+
+        <!-- 面包屑 -->
+        <div class="tree-crumbs" v-if="treeCrumbs.length">
+          <button v-for="(c, i) in treeCrumbs" :key="i"
+                  class="crumb" :class="{ last: i === treeCrumbs.length - 1 }"
+                  @click="gotoCrumb(i)">{{ c.name }}</button>
+        </div>
+
+        <!-- Treemap -->
+        <div class="tree-wrap" v-if="treeRects.length" ref="treeWrap">
+          <svg :viewBox="'0 0 ' + treeW + ' ' + treeH" preserveAspectRatio="none" class="tree-svg">
+            <g v-for="(r, i) in treeRects" :key="i">
+              <rect :x="r.x" :y="r.y" :width="Math.max(1, r.w - 2)" :height="Math.max(1, r.h - 2)"
+                    :fill="r.color" :opacity="hoverRect === i ? 1 : 0.82"
+                    rx="2"
+                    @mouseenter="hoverRect = i"
+                    @mouseleave="hoverRect = -1"
+                    @click="drillInto(r)"
+                    :style="{ cursor: r.children && r.children.length ? 'pointer' : 'default' }"/>
+              <text v-if="r.w > 70 && r.h > 26" :x="r.x + 8" :y="r.y + 18"
+                    class="tree-label" fill="#fff">{{ r.name }}</text>
+              <text v-if="r.w > 70 && r.h > 42" :x="r.x + 8" :y="r.y + 36"
+                    class="tree-size" fill="rgba(255,255,255,.75)">{{ fmt(r.size) }}</text>
+            </g>
+          </svg>
+          <!-- tooltip -->
+          <div class="tree-tip" v-if="hoverRect >= 0 && treeRects[hoverRect]"
+               :style="{ left: tipX + 'px', top: tipY + 'px' }">
+            <strong>{{ treeRects[hoverRect].name }}</strong><br>
+            {{ fmt(treeRects[hoverRect].size) }}
+            <span v-if="treeRects[hoverRect].children && treeRects[hoverRect].children.length">
+              · {{ treeRects[hoverRect].children.length }} 个子项
+            </span>
+            <div class="tip-hint" v-if="treeRects[hoverRect].children && treeRects[hoverRect].children.length">点击进入</div>
+          </div>
+        </div>
+
+        <div class="empty" v-else>
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg>
+          <h3>{{ treeBusy ? '正在分析…' : '还没有分析' }}</h3>
+          <p>{{ treeBusy ? '扫描目录树，计算每个文件夹的占用' : '选择磁盘，完整扫描目录并逐步显示结果' }}</p>
+        </div>
+      </main>
+
+      <aside class="detail">
+        <div class="detail-label">INSPECT / 选中区域</div>
+        <template v-if="hoverRect >= 0 && treeRects[hoverRect]">
+          <h3 class="detail-name">{{ treeRects[hoverRect].name }}</h3>
+          <div class="field">
+            <div class="k">占用空间</div>
+            <div class="v big">{{ fmt(treeRects[hoverRect].size) }}</div>
+          </div>
+          <div class="field">
+            <div class="k">占比</div>
+            <div class="v">{{ treeTotal > 0 ? ((treeRects[hoverRect].size / treeTotal * 100).toFixed(1)) : 0 }}%</div>
+          </div>
+          <div class="field">
+            <div class="k">子项</div>
+            <div class="v">{{ (treeRects[hoverRect].children || []).length }} 个</div>
+          </div>
+          <div class="field">
+            <div class="k">完整路径</div>
+            <div class="v mono">{{ treeRects[hoverRect].path }}</div>
+          </div>
+          <div class="detail-foot">
+            <button class="btn" @click="openBigFile({ path: treeRects[hoverRect].path })">打开所在位置</button>
+          </div>
+        </template>
+        <template v-else>
+          <div class="detail-empty">
+            <p>鼠标移到矩形上<br>查看详情<br><br>点击矩形进入子目录</p>
+          </div>
+        </template>
+      </aside>
+    </template>
   </div>
 
   <!-- 底栏 -->
-  <footer class="bottom">
+  <footer class="bottom" v-show="view === 'clean'">
     <span class="foot-txt">已选 <b>{{ fmt(pickedSize) }}</b> · {{ picked.size }} 项</span>
     <span class="foot-status">{{ status }}</span>
     <div class="foot-right">
@@ -189,6 +478,7 @@
     </div>
   </footer>
 
+  <div class="system-status" role="status"><i></i><span class="status-message">{{ status }}</span><span>LOCAL FILES</span><span>/</span><span>IPC CONNECTED</span></div>
   <!-- 弹窗 -->
   <!-- 清理进度弹窗 -->
   <div class="clean-mask" :class="{ on: cleaning }">
